@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduIndia LMS</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <script src="https://checkout.razorpay.com/v1/checkout.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">EI</span>
+        <div>
+          <strong>EduIndia LMS</strong>
+          <small>Full Stack Learning Platform</small>
+        </div>
+      </div>
+      <div id="authBar" class="auth-bar"></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+    <!-- Auth Panel -->
+    <section id="authSection" class="card auth-card">
+      <div class="tabs">
+        <button class="tab active" data-auth-tab="login">Sign In</button>
+        <button class="tab" data-auth-tab="register">Register</button>
+      </div>
+      <form id="loginForm" class="form-grid">
+        <label>Email <input type="email" name="email" required placeholder="student@eduindia.local" /></label>
+        <label>Password <input type="password" name="password" required placeholder="********" /></label>
+        <button type="submit" class="btn btn-primary">Sign In</button>
+        <p class="hint">
+          Demo Student: <code>student@eduindia.local</code> / <code>Student@123</code><br />
+          Demo Instructor: <code>instructor@eduindia.local</code> / <code>Instructor@123</code>
+        </p>
+      </form>
+      <form id="registerForm" class="form-grid hidden">
+        <label>Full Name <input type="text" name="name" required minlength="2" /></label>
+        <label>Email <input type="email" name="email" required /></label>
+        <label>Password <input type="password" name="password" required minlength="8" /></label>
+        <label>Role
+          <select name="role">
+            <option value="student">Student</option>
+            <option value="instructor">Instructor</option>
+          </select>
+        </label>
+        <button type="submit" class="btn btn-primary">Create Account</button>
+      </form>
+    </section>
+
+    <!-- Course Catalog -->
+    <section class="section-header">
+      <h2>Courses</h2>
+      <button id="toggleCreateCourseBtn" class="btn btn-primary hidden">+ New Course</button>
+    </section>
+
+    <form id="createCourseForm" class="card form-grid hidden">
+      <h3>Create Course</h3>
+      <label>Title <input type="text" name="title" required minlength="3" /></label>
+      <label>Description <textarea name="description" rows="2"></textarea></label>
+      <label>Price (INR, 0 for free) <input type="number" name="price_inr" min="0" value="499" /></label>
+      <label class="checkbox-row"><input type="checkbox" name="is_published" checked /> Publish immediately</label>
+      <button type="submit" class="btn btn-primary">Save Course</button>
+    </form>
+
+    <div id="courseList" class="grid"></div>
+
+    <!-- Course Detail Workspace -->
+    <section id="courseDetail" class="card hidden">
+      <div class="detail-header">
+        <div>
+          <button id="backToCatalog" class="btn btn-ghost">&larr; All Courses</button>
+          <h2 id="detailTitle"></h2>
+          <p id="detailDescription" class="muted"></p>
+        </div>
+        <div id="detailActions"></div>
+      </div>
+
+      <div id="progressPanel" class="progress-panel hidden">
+        <div class="progress-label">
+          <span>Course Progress</span>
+          <strong id="progressText">0%</strong>
+        </div>
+        <div class="progress-track">
+          <div id="progressFill" class="progress-fill" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <div class="tabs detail-tabs">
+        <button class="tab active" data-detail-tab="lessons">Lessons &amp; Videos</button>
+        <button class="tab" data-detail-tab="quizzes">Quizzes</button>
+        <button class="tab" data-detail-tab="certificate">Certificate</button>
+        <button class="tab" data-detail-tab="forum">Discussion Forum</button>
+      </div>
+
+      <!-- Lessons -->
+      <div id="tab-lessons" class="tab-panel">
+        <div id="videoPlayerWrap" class="hidden">
+          <video id="videoPlayer" controls class="video-player"></video>
+        </div>
+        <div id="lessonsList" class="stack"></div>
+
+        <form id="addLessonForm" class="subcard form-grid hidden">
+          <h4>Add Lesson (with Video Upload)</h4>
+          <label>Lesson Title <input type="text" name="title" required /></label>
+          <label>Order Index <input type="number" name="order_index" min="1" value="1" /></label>
+          <label>Video File (MP4/WebM/MOV/OGG) <input type="file" name="video" accept="video/mp4,video/webm,video/quicktime,video/ogg" /></label>
+          <button type="submit" class="btn btn-primary">Upload Lesson</button>
+        </form>
+      </div>
+
+      <!-- Quizzes -->
+      <div id="tab-quizzes" class="tab-panel hidden">
+        <div id="quizzesList" class="stack"></div>
+      </div>
+
+      <!-- Certificate -->
+      <div id="tab-certificate" class="tab-panel hidden">
+        <p class="muted">Complete 100% of lessons and pass all quizzes to unlock your auto-generated PDF certificate.</p>
+        <button id="generateCertBtn" class="btn btn-primary">Generate / Download Certificate PDF</button>
+        <div id="certResult" class="subcard hidden"></div>
+      </div>
+
+      <!-- Forum -->
+      <div id="tab-forum" class="tab-panel hidden">
+        <form id="newThreadForm" class="subcard form-grid">
+          <h4>Start a Discussion</h4>
+          <label>Title <input type="text" name="title" required minlength="3" /></label>
+          <label>Message <textarea name="body" rows="3" required></textarea></label>
+          <button type="submit" class="btn btn-primary">Post Thread</button>
+        </form>
+        <div id="threadsList" class="stack"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
